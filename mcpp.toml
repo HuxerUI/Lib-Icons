@@ -1,0 +1,27 @@
+[package]
+namespace   = "huxerui"
+name        = "icons"
+version     = "0.1.0"
+standard    = "c++23"
+description = "Out-of-the-box standard vector icon library for HuxerUI (Lucide) with link-time dead-stripping and theme integration"
+license     = "MIT"
+repo        = "https://github.com/HuxerUI/Lib-Icons"
+
+[package.metadata.huxerui]
+library   = "HuxerUI::Icons"
+name      = "icons"
+id        = "org.huxerui.icons"
+namespace = "huxerui::icons"
+
+[dependencies]
+huxerui.huxerui = "0.7.0"
+
+[targets.huxerui_icons]
+kind = "lib"
+
+[lib]
+path = "modules/icons.cppm"
+
+[build]
+sources      = []
+include_dirs = ["include"]

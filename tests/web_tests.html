@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Lib-Icons Web Tests</title>
+<button id="run">Run Lib-Icons Web Tests</button>
+<pre id="out"></pre>
+<script type="module">
+const button = document.getElementById('run');
+const output = document.getElementById('out');
+const log = line => { output.textContent += line + '\n'; };
+
+async function runModule(path, label) {
+  log('[' + label + '] loading ' + path);
+  const mod = await import(path);
+  const instance = await mod.default({ print: log, printErr: log });
+  if (typeof instance.callMain === 'function') {
+    instance.callMain([]);
+  }
+}
+
+button.addEventListener('click', async () => {
+  button.disabled = true;
+  output.textContent = '';
+  try {
+    await runModule('./icons_contract_tests.js', 'contract');
+    await runModule('./icons_size_probe.js', 'size_probe');
+    try {
+      await runModule('./icons_ui_tests.js', 'ui');
+    } catch (err) {
+      log('[ui] skipped or failed: ' + err.message);
+    }
+    log('DONE');
+  } catch (err) {
+    log('FAIL: ' + err.message);
+  }
+}, { once: true });
+</script>

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=icons Preview
+Exec=example_icons
+Icon=example_icons
+Categories=Utility;
+Terminal=false
