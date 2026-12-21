@@ -6,6 +6,13 @@ link-time dead-stripping, zero packaged resource overhead, theme-aware styling, 
 `huxerui::VectorAsset` and `huxerui::ImageVariant`. Applications link `HuxerUI::Icons` and use the
 `huxerui::icons` namespace.
 
+## Showcase
+
+![The icon browser filters Lucide icons by folder, changes the size and stroke, and scrolls through the results in dark mode.](docs/showcase/icon-browser.webp)
+
+Search for `folder` in the [icon browser](examples/preview), then adjust the size and stroke width.
+Switch from **Accent** to **Primary** and toggle dark mode to see the same icons against a darker background.
+
 ## Integration
 
 Use CMake 3.20 or later with an installed HuxerUI SDK (`find_package(HuxerUI CONFIG REQUIRED)`), or use `mcpp`

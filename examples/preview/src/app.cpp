@@ -8,12 +8,24 @@
 #include <sstream>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <vector>
 
 using namespace huxerui;
 namespace icons = huxerui::icons;
 
+// The SDK renamed its default theme from Flat to Huxer.
+namespace huxerui {
+class FlatTheme;
+class FlatDarkTheme;
+class HuxerTheme;
+class HuxerDarkTheme;
+} // namespace huxerui
+
 namespace {
+
+template <class Current, class Legacy>
+using DefaultTheme = std::conditional_t<requires { sizeof(Current); }, Current, Legacy>;
 
 std::string ToLowerAscii(std::string_view input) {
   std::string out;
@@ -87,7 +99,7 @@ std::string FormatFloat(float value, int precision = 2) {
 
   TextField search_field = TextField(query)
       .Variant(TextFieldVariant::Outlined)
-      .Placeholder("Search 2,194 Lucide icons (e.g. arrow, search, folder, wifi)...")
+      .Placeholder("Search icons by name")
       .LeadingIcon(icons::search)
       .OnChanged([query](const TextEditingValue& value) { query = value; });
   if (!query->text.empty()) {
@@ -100,15 +112,14 @@ std::string FormatFloat(float value, int precision = 2) {
       Row {
           icons::Icon(icons::sparkles).Tone(icons::IconTone::Accent).Size(icons::IconSize::Large),
           Column {
-              Text("HuxerUI::Icons Browser", TextRole::Title),
-              Text("Lucide v" + std::string(icons::kLucideVersion) + " · Showing " +
-                   std::to_string(filtered.size()) + " / " + std::to_string(all.size()) +
-                   " icons · Click any tile to copy C++ identifier")
+              Text("Icon library", TextRole::Title),
+              Text("Lucide v" + std::string(icons::kLucideVersion) + "    /    " +
+                   std::to_string(filtered.size()) + " icons    /    Click to copy the C++ name")
                   .Style({Font::System(12.0F), theme.colors.on_surface_variant}),
           }.With(Spacing(2.0F)),
       }.With(Spacing(10.0F), CrossAlign(CrossAxisAlignment::Center)),
       Spacer(),
-      SegmentedButton({"Flat", "Material"}, theme_family)
+      SegmentedButton({"Default", "Material"}, theme_family)
           .OnChanged([theme_family](std::size_t idx) { theme_family = idx; }),
       IconButton(dark_mode ? icons::sun : icons::moon, dark_mode ? "Switch to light mode" : "Switch to dark mode")
           .OnClick([dark_mode] { dark_mode = !static_cast<bool>(dark_mode); })
@@ -136,7 +147,7 @@ std::string FormatFloat(float value, int precision = 2) {
               .OnChanged([stroke_width](float v) { stroke_width = v; })
               .With(Frame{.width = 130.0F}),
       }.With(Spacing(8.0F), CrossAlign(CrossAxisAlignment::Center)),
-      Switch("Absolute Stroke", absolute_stroke)
+      Switch("Fixed stroke", absolute_stroke)
           .OnChanged([absolute_stroke](bool v) { absolute_stroke = v; }),
       SegmentedButton({"Primary", "Secondary", "Accent", "Error"}, tone_index)
           .OnChanged([tone_index](std::size_t idx) { tone_index = idx; }),
@@ -208,16 +219,20 @@ std::string FormatFloat(float value, int precision = 2) {
   auto dark_mode = UseState(false);
   auto theme_family = UseState<std::size_t>(0);
   auto query = UseState(TextEditingValue{});
-  auto icon_size = UseState(24.0F);
+  auto icon_size = UseState(28.0F);
   auto stroke_width = UseState(2.0F);
   auto absolute_stroke = UseState(false);
-  auto tone_index = UseState<std::size_t>(0);
+  auto tone_index = UseState<std::size_t>(2);
 
-  View content = BrowserContent(dark_mode, theme_family, query, icon_size, stroke_width, absolute_stroke, tone_index);
+  View content = Scope([=] {
+    return BrowserContent(dark_mode, theme_family, query, icon_size, stroke_width, absolute_stroke, tone_index);
+  });
   if (theme_family == 1) {
     return dark_mode ? View(MaterialDarkTheme{content}) : View(MaterialTheme{content});
   }
-  return dark_mode ? View(FlatDarkTheme{content}) : View(FlatTheme{content});
+  using Light = DefaultTheme<HuxerTheme, FlatTheme>;
+  using Dark = DefaultTheme<HuxerDarkTheme, FlatDarkTheme>;
+  return dark_mode ? View(Dark{content}) : View(Light{content});
 }
 
 View App() {
