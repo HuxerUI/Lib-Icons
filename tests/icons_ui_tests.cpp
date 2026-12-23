@@ -41,16 +41,16 @@ UiTestOptions DefaultViewport() {
 
 void TestSnapshotEquivalenceAcrossThemes() {
   const auto actual_light = []() -> View {
-    return FlatTheme{
+    return HuxerTheme{
         Column{
             icons::Icon(icons::search).Key("icon"),
         }.With(CrossAlign(CrossAxisAlignment::Start)),
     };
   };
   const auto reference_light = []() -> View {
-    return FlatTheme{
+    return HuxerTheme{
         Column{
-            ReferenceIconImage(icons::search, FlatLightThemeSpec().colors.on_surface, 20.0F).Key("icon"),
+            ReferenceIconImage(icons::search, HuxerLightThemeSpec().colors.on_surface, 20.0F).Key("icon"),
         }.With(CrossAlign(CrossAxisAlignment::Start)),
     };
   };
@@ -63,20 +63,20 @@ void TestSnapshotEquivalenceAcrossThemes() {
   const auto snap_actual = ui_actual.CaptureSnapshot();
   const auto snap_ref = ui_ref.CaptureSnapshot();
   if (snap_actual != snap_ref) {
-    throw std::runtime_error("FlatTheme Icon snapshot mismatch:\n" + snap_actual.Diff(snap_ref));
+    throw std::runtime_error("HuxerTheme Icon snapshot mismatch:\n" + snap_actual.Diff(snap_ref));
   }
 
   const auto actual_dark = []() -> View {
-    return FlatDarkTheme{
+    return HuxerDarkTheme{
         Column{
             icons::Icon(icons::search).Key("icon"),
         }.With(CrossAlign(CrossAxisAlignment::Start)),
     };
   };
   const auto reference_dark = []() -> View {
-    return FlatDarkTheme{
+    return HuxerDarkTheme{
         Column{
-            ReferenceIconImage(icons::search, FlatDarkThemeSpec().colors.on_surface, 20.0F).Key("icon"),
+            ReferenceIconImage(icons::search, HuxerDarkThemeSpec().colors.on_surface, 20.0F).Key("icon"),
         }.With(CrossAlign(CrossAxisAlignment::Start)),
     };
   };
@@ -87,7 +87,7 @@ void TestSnapshotEquivalenceAcrossThemes() {
   const auto snap_dark = ui_dark.CaptureSnapshot();
   const auto snap_dark_ref = ui_dark_ref.CaptureSnapshot();
   if (snap_dark != snap_dark_ref) {
-    throw std::runtime_error("FlatDarkTheme Icon snapshot mismatch:\n" + snap_dark.Diff(snap_dark_ref));
+    throw std::runtime_error("HuxerDarkTheme Icon snapshot mismatch:\n" + snap_dark.Diff(snap_dark_ref));
   }
   Check(snap_actual != snap_dark, "Light and dark theme snapshots should differ");
 }
@@ -223,7 +223,7 @@ void TestVirtualGridMaterializesOnlyVisibleIcons() {
     const auto all = icons::AllIcons();
     std::vector<const icons::IconData*> items(all.begin(), all.end());
     const icons::IconStyle style{.size = 24.0F, .stroke_width = 2.0F};
-    return FlatTheme{
+    return HuxerTheme{
         ProvideEnvironment(
             style,
             Column{

@@ -158,7 +158,7 @@ enum class IconTone : std::uint8_t {
 /// ThemeDefinition::Set(IconStyle{...}) or locally through ProvideEnvironment(IconStyle{...}, subtree).
 /// @code{.cpp}
 /// using namespace huxerui;
-/// ThemeDefinition theme = FlatThemeDefinition();
+/// ThemeDefinition theme = HuxerThemeDefinition();
 /// theme.Set(icons::IconStyle{
 ///     .size = 18.0F,
 ///     .stroke_width = 1.75F,
@@ -220,7 +220,7 @@ struct IconConfig;
 /// @brief Declarative, theme-aware vector icon View.
 ///
 /// Reads ThemeSpec and IconStyle from the active composition Environment, adapting automatically to
-/// FlatTheme, FlatDarkTheme, MaterialTheme, and MaterialDarkTheme switches. Configure Icon-specific
+/// HuxerTheme, HuxerDarkTheme, MaterialTheme, and MaterialDarkTheme switches. Configure Icon-specific
 /// fluent methods before calling View::With() or View::Key().
 /// @code{.cpp}
 /// using namespace huxerui;

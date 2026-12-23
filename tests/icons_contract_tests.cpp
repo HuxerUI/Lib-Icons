@@ -184,13 +184,13 @@ void TestThemeHelpersAndValidation() {
   EXPECT(icons::ResolveIconSize(icons::IconSize::Large) == 24.0F);
   EXPECT(icons::ResolveIconSize(icons::IconSize::ExtraLarge) == 32.0F);
 
-  const ThemeSpec flat = FlatLightThemeSpec();
+  const ThemeSpec huxer = HuxerLightThemeSpec();
   const ThemeSpec dark = MaterialDarkThemeSpec();
-  EXPECT(icons::ResolveIconTone(flat, icons::IconTone::Primary) == flat.colors.on_surface);
-  EXPECT(icons::ResolveIconTone(flat, icons::IconTone::Secondary) == flat.colors.on_surface_variant);
-  EXPECT(icons::ResolveIconTone(flat, icons::IconTone::Accent) == flat.colors.primary);
-  EXPECT(icons::ResolveIconTone(flat, icons::IconTone::OnAccent) == flat.colors.on_primary);
-  EXPECT(icons::ResolveIconTone(flat, icons::IconTone::Error) == flat.colors.error);
+  EXPECT(icons::ResolveIconTone(huxer, icons::IconTone::Primary) == huxer.colors.on_surface);
+  EXPECT(icons::ResolveIconTone(huxer, icons::IconTone::Secondary) == huxer.colors.on_surface_variant);
+  EXPECT(icons::ResolveIconTone(huxer, icons::IconTone::Accent) == huxer.colors.primary);
+  EXPECT(icons::ResolveIconTone(huxer, icons::IconTone::OnAccent) == huxer.colors.on_primary);
+  EXPECT(icons::ResolveIconTone(huxer, icons::IconTone::Error) == huxer.colors.error);
   EXPECT(icons::ResolveIconTone(dark, icons::IconTone::Inverse) == dark.colors.inverse_on_surface);
 
   const View btn = IconButton(icons::settings, "Settings");

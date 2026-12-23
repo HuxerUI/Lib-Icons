@@ -8,24 +8,12 @@
 #include <sstream>
 #include <string>
 #include <string_view>
-#include <type_traits>
 #include <vector>
 
 using namespace huxerui;
 namespace icons = huxerui::icons;
 
-// The SDK renamed its default theme from Flat to Huxer.
-namespace huxerui {
-class FlatTheme;
-class FlatDarkTheme;
-class HuxerTheme;
-class HuxerDarkTheme;
-} // namespace huxerui
-
 namespace {
-
-template <class Current, class Legacy>
-using DefaultTheme = std::conditional_t<requires { sizeof(Current); }, Current, Legacy>;
 
 std::string ToLowerAscii(std::string_view input) {
   std::string out;
@@ -230,9 +218,7 @@ std::string FormatFloat(float value, int precision = 2) {
   if (theme_family == 1) {
     return dark_mode ? View(MaterialDarkTheme{content}) : View(MaterialTheme{content});
   }
-  using Light = DefaultTheme<HuxerTheme, FlatTheme>;
-  using Dark = DefaultTheme<HuxerDarkTheme, FlatDarkTheme>;
-  return dark_mode ? View(Dark{content}) : View(Light{content});
+  return dark_mode ? View(HuxerDarkTheme{content}) : View(HuxerTheme{content});
 }
 
 View App() {
