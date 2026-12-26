@@ -14,7 +14,7 @@ id        = "org.huxerui.icons"
 namespace = "huxerui::icons"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
+huxerui.huxerui = "0.9.6"
 
 [targets.huxerui_icons]
 kind = "lib"

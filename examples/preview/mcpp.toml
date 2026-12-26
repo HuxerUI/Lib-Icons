@@ -7,9 +7,10 @@ standard = "c++23"
 [package.metadata.huxerui]
 name = "HuxerUI Icons Preview"
 id   = "org.huxerui.icons.preview"
+resources = "resources"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
+huxerui.huxerui = "0.9.6"
 huxerui.icons = { path = "../.." }
 
 # `app` is a program on the desktop and the Web and the application's shared library on Android.
