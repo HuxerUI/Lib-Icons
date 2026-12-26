@@ -12,6 +12,8 @@ library   = "HuxerUI::Icons"
 name      = "icons"
 id        = "org.huxerui.icons"
 namespace = "huxerui::icons"
+# tools/generate_icons.py exports the extern IconData declarations alongside the core API.
+cpp_modules_gen = false
 
 [dependencies]
 huxerui.huxerui = "0.9.6"
